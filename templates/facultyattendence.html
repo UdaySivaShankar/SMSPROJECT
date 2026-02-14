@@ -1,0 +1,50 @@
+{% extends 'facultyhome.html' %}
+
+
+{% block 'body' %}
+<h3 align="right" style="color:green">Welcome {{fid}}</h3>
+<h2 align="center" style="color:red">{{msg}}</h2>
+<h3 align="center"><u>Post Attendence</u></h3>
+    {% csrf_token %}
+    <table align="center">
+        <tr>
+            <td>
+                <label>Enter Year</label>
+            </td>
+            <td>
+                <input type="number" name="year" required/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            </td>
+            </tr>
+            <tr>
+                <td></td>
+        </tr>
+        <tr>
+            <td>
+                <label>Enter Section</label>
+            </td>
+            <td>
+                <input type="text" name="sec" required/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            </td>
+            </tr>
+            <tr>
+                <td></td>
+        </tr>
+            <tr align="center">
+            <td>
+                <input type="submit" value="Enter"/>
+            </td>
+            <td>
+                <input type="reset" name="clear"/>
+            </td>
+        </tr>
+    </table>
+</form>
+{% endblock %}

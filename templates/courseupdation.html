@@ -1,0 +1,44 @@
+{% extends 'adminhome.html' %}
+
+{% block 'body' %}
+<br>
+<br><br>
+<br>
+
+<h2 align="center" style="color:red">{{msg}}</h2>
+<h3 align="center"><u>Update Course</u></h3>
+<form method="post" action="{% url 'courseupdated' %}">
+    {% csrf_token %}
+    <table align="center" height="15%">
+        <tr>
+            <td><label>Course ID</label></td>
+            <td><input type="number" name="cid" value="{{cid}}" readonly></td>
+        </tr>
+
+        <tr>
+            <td><label>Enter Course Code</label>
+            </td>
+            <td><input type="text" name="ccode" required></td>
+        </tr>
+
+        <tr>
+            <td><label>Enter LTPS</label>
+            </td>
+            <td><input type="text" name="ltps" required placeholder="x-x-x-x"></td>
+        </tr>
+
+        <tr>
+            <td><label>Enter Credits</label>
+            </td>
+            <td><input type="number" name="credits" min="0" max="4" required></td>
+        </tr>
+
+
+        <tr align="center">
+            <td><input type="submit" value="Update"></td>
+            <td><input type="reset" value="Clear"></td>
+        </tr>
+
+    </table>
+</form>
+{% endblock %}

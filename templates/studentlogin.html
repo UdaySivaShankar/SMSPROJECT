@@ -1,0 +1,50 @@
+{% extends 'home.html' %}
+
+
+{% block body %}
+<h2 align="center" style="color:red">{{msg}}</h2>
+<h3 align="center"><u>Student Login</u></h3>
+<form method="post" action="{% url 'checkstudentlogin' %}">
+    {% csrf_token %}
+    <table align="center">
+        <tr>
+            <td>
+                <label>Enter Student ID</label>
+            </td>
+            <td>
+                <input type="number" name="sid" required/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            </td>
+            </tr>
+            <tr>
+                <td></td>
+        </tr>
+        <tr>
+            <td>
+                <label>Enter Password</label>
+            </td>
+            <td>
+                <input type="text" name="password" required/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            </td>
+            </tr>
+            <tr>
+                <td></td>
+        </tr>
+            <tr align="center">
+            <td>
+                <input type="submit" value="Login"/>
+            </td>
+            <td>
+                <input type="reset" name="clear"/>
+            </td>
+        </tr>
+    </table>
+</form>
+{% endblock %}

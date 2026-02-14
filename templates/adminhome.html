@@ -1,0 +1,22 @@
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>sms</title>
+  <link type="text/css" rel="stylesheet" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+<h1 align="center">STUDENT ADMINISTRATION SYSTEM</h1>
+<h3 align="right" style="color:green">Welcome {{adminuname}}</h3>
+<a href="{% url 'adminhome' %}">Home</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'adminchangepwd' %}">Change password</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'adminfaculty' %}">Faculty</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'admincourse' %}">Courses</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'facultycoursemapping' %}">Faculty Course Mapping</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'adminstudent' %}">Student</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'login' %}">Logout</a>
+{% block 'body' %}
+<p>We are in admin home page</p>
+{% endblock %}
+</body>
+</html>

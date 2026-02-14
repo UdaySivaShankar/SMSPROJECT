@@ -1,0 +1,35 @@
+{% extends 'adminhome.html' %}
+
+{% block 'body' %}
+<h3 align="center">View All Students</h3><br>
+<h4>Total Students={{count}}</h4>
+<table align="center" border="2">
+    <tr>
+        <td>Id</td>
+        <td>Student Id</td>
+        <td>Name</td>
+        <td>Gender</td>
+        <td>Department</td>
+        <td>Program</td>
+        <td>Year</td>
+        <td>Semester</td>
+        <td>Email</td>
+        <td>Contact</td>`
+    </tr>
+    {% for student in studentdata %}
+    <tr>
+        <td>{{student.id}}</td>
+        <td>{{student.studentid}}</td>
+        <td>{{student.fullname}}</td>
+        <td>{{student.gender}}</td>
+        <td>{{student.department}}</td>
+        <td>{{student.program}}</td>
+        <td>{{student.year}}</td>
+        <td>{{student.semester}}</td>
+        <td>{{student.email}}</td>
+        <td>{{student.contact}}</td>
+
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

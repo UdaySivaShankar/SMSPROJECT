@@ -1,0 +1,18 @@
+{% extends 'adminhome.html' %}
+
+{% block 'body' %}
+<div align="center">
+<button>
+  <a href="{% url 'addstudent' %}">Add Student</a>
+</button>
+  <button>
+  <a href="{% url 'viewstudents' %}">View Students</a>
+</button>
+  <button>
+  <a href="{% url 'updatestudent' %}">Update Student</a>
+</button>
+  <button>
+  <a href="{% url 'deletestudent' %}">Delete Students</a>
+</button>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'adminhome.html' %}
+
+{% block 'body' %}
+<h2 align="center" style="color:red">{{msg}}</h2>
+<h3 align="center">Add Faculty</h3>
+<form align="center" method="post">
+  {% csrf_token %}
+  {{form.as_p}}
+  <input type="submit" value="Add">
+  <input type="reset" value="Clear">
+</form>
+{% endblock %}

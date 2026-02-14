@@ -1,0 +1,51 @@
+{% extends 'adminhome.html' %}
+
+
+{% block 'body' %}
+<h3 align="right" style="color:green">Welcome {{auname}}</h3>
+<h2 align="center" style="color:red">{{msg}}</h2>
+<h3 align="center"><u>Admin Login</u></h3>
+<form method="post" action="{% url 'adminupdatepwd' %}">
+    {% csrf_token %}
+    <table align="center">
+        <tr>
+            <td>
+                <label>Enter Old Password</label>
+            </td>
+            <td>
+                <input type="password" name="opwd" required/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            </td>
+            </tr>
+            <tr>
+                <td></td>
+        </tr>
+        <tr>
+            <td>
+                <label>Enter New Password</label>
+            </td>
+            <td>
+                <input type="password" name="npwd" required/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            </td>
+            </tr>
+            <tr>
+                <td></td>
+        </tr>
+            <tr align="center">
+            <td>
+                <input type="submit" value="Login"/>
+            </td>
+            <td>
+                <input type="reset" name="clear"/>
+            </td>
+        </tr>
+    </table>
+</form>
+{% endblock %}

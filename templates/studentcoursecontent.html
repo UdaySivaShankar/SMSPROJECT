@@ -1,0 +1,26 @@
+{% extends 'studenthome.html' %}
+
+{% block 'body' %}
+<h3 align="center">Course Content</h3><br>
+<h4>Total Courses={{count}}</h4>
+<table align="center" border="2">
+    <tr>
+        <td>Course code</td>
+        <td>Course title</td>
+        <td>Uploaded Faculty</td>
+        <td>Description</td>
+        <td>Link</td>
+        <td>Image</td>
+    </tr>
+    {% for cnt in content %}
+    <tr>
+        <td>{{cnt.course1.coursecode}}</td>
+        <td>{{cnt.course1.coursetitle}}</td>
+        <td>{{cnt.faculty1.facultid}}--{{cnt.faculty1.fullname}}</td>
+        <td>{{cnt.description}}</td>
+        <td><a href="{{cnt.link}}" target="_new"> {{cnt.link}}</a></td>
+        <td><img src="{{cnt.contentimage.url}}"></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

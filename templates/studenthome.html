@@ -1,0 +1,30 @@
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>sms</title>
+  <link type="text/css" rel="stylesheet" href="{% static 'css/style.css' %}"/>
+</head>
+<body>
+<h1 align="center">STUDENT ACADEMIC MANAGEMENT SYSTEM</h1>
+<a href="{% url 'studenthome' %}">Home</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'studentchangepwd' %}">Change password</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'studentcourses' %}">View Courses</a>&nbsp;&nbsp;&nbsp;
+<a href="{% url 'studentcoursecontent' %}">View Course Content</a>&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{% url 'studentlogin' %}">Logout</a>&nbsp;&nbsp;&nbsp;
+<h3 align="right" style="color:green">Welcome {{sid}}</h3>
+{% block 'body' %}
+<div align="center">
+<h4><b>ID : {{std.studentid}}</b></h4>
+  <h4><b>NAME : {{std.fullname}}</b></h4>
+  <h4><b>GENDER : {{std.gender}}</b></h4>
+<h4><b>DEPARTMENT : {{std.department}}</b></h4>
+<h4><b> PROGRAM : {{std.program}}</b></h4>
+<h4><b>YEAR : {{std.year}}</b></h4>
+<h4><b>SEMESTER : {{std.semester}}</b></h4>
+<h4><b>EMAIL : {{std.email}}</b></h4>
+  <h4><b>PHONE NO : {{std.contact}}</b></h4>
+  </div>
+{% endblock %}
+</body>
+</html>

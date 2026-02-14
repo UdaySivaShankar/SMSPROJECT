@@ -1,0 +1,38 @@
+{% extends 'adminhome.html' %}
+
+{% block 'body' %}
+<h3 align="center">View All faculty</h3>
+<br>
+<h4>Total Faculty={{count}}</h4>
+<table align="center" border="2">
+    <tr>
+        <td>Id</td>
+        <td>Faculty Id</td>
+        <td>Name</td>
+        <td>Gender</td>
+        <td>Department</td>
+        <td>Qualification</td>
+        <td>Designation</td>
+        <td>Year</td>
+        <td>Semester</td>
+        <td>Email</td>
+        <td>Contact</td>`
+    </tr>
+    {% for faculty in facultydata %}
+    <tr>
+        <td>{{faculty.id}}</td>
+        <td>{{faculty.facultid}}</td>
+        <td>{{faculty.fullname}}</td>
+        <td>{{faculty.gender}}</td>
+        <td>{{faculty.department}}</td>
+        <td>{{faculty.qualification}}</td>
+        <td>{{faculty.designation}}</td>
+        <td>{{faculty.year}}</td>
+        <td>{{faculty.semester}}</td>
+        <td>{{faculty.email}}</td>
+        <td>{{faculty.contact}}</td>
+
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

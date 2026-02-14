@@ -1,0 +1,41 @@
+{% extends 'studenthome.html' %}
+
+{% block 'body' %}
+<br>
+<br><br>
+<br>
+
+<h2 align="center" style="color:red">{{message}}</h2>
+<h3 align="center"><u>View Courses</u></h3>
+<form method="post" action="{% url 'displaystudentcourses' %}">
+    {% csrf_token %}
+    <table align="center" height="15%">
+
+        <tr>
+             <td><label>Select Academic Year</label></td>
+            <td> <select name="ay" required>
+                    <option>--select--</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+            </select></td>
+        </tr>
+         <tr>
+            <td><label>Select Semester</label></td>
+            <td>
+                <select name="sem" required>
+                    <option>--select--</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+            </select></td>
+        </tr>
+
+               <tr align="center">
+            <td><input type="submit" value="View"></td>
+            <td><input type="reset" value="Clear"></td>
+        </tr>
+
+    </table>
+</form>
+{% endblock %}

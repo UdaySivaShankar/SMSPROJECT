@@ -1,0 +1,34 @@
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>sms</title>
+  <link type="text/css" rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+<h1 align="center">STUDENT ADMINISTRATION SYSTEM</h1>
+<nav class="navbar">
+    <!-- LOGO -->
+    <div class="logo">SMS</div>
+  <div class="menu">
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+    <li><a href="{% url 'contact' %}">Contact us</a></li>
+ <li class="services">
+   <a href="#">Login</a>
+     <ul class="dropdown">
+
+       <li><a href="{% url 'studentlogin' %}">Student</a></li>
+        <li><a href="{% url 'facultylogin' %}">Faculty</a></li>
+        <li><a href="{% url 'login' %}">Admin</a></li>
+     </ul>
+ </li>
+  </div>
+</nav>
+{% block body %}
+<p>We are in home page</p>
+<img src="{% static 'images/bgmain.jpg' %}">
+{% endblock %}
+</body>
+</html>
