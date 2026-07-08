@@ -1,0 +1,25 @@
+{% extends 'studenthome.html' %}
+{% load static %}
+{% block 'body' %}
+<table border="1">
+    <tr>
+        <th>Course</th>
+        <th>Internal 1</th>
+        <th>Internal 2</th>
+        <th>Assignment</th>
+        <th>Lab</th>
+        <th>Total</th>
+    </tr>
+
+    {% for m in marks %}
+    <tr>
+        <td>{{m.course.coursetitle}}</td>
+        <td>{{m.internal1}}</td>
+        <td>{{m.internal2}}</td>
+        <td>{{m.assignment}}</td>
+        <td>{{m.lab}}</td>
+        <td>{{m.total}}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block body %}
+
+<div class="login-container">
+
+    <div class="login-box">
+
+        <div class="message">
+            {{msg}}
+        </div>
+
+        <h3>Student Login</h3>
+
+        <form method="post" action="{% url 'checkstudentlogin' %}">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <label>Enter Student ID</label>
+
+                <input type="number" name="sid" required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Enter Password</label>
+
+                <input type="password" name="password" required>
+
+            </div>
+
+            <div class="button-group">
+
+                <input type="submit" value="Login" class="login-btn">
+
+                <input type="reset" value="Clear" class="reset-btn">
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

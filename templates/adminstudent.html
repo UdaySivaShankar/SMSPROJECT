@@ -1,0 +1,38 @@
+{% extends 'adminhome.html' %}
+{% load static %}
+
+{% block 'body' %}
+
+<div class="admin-actions">
+
+    <a href="{% url 'addstudent' %}"
+       class="admin-btn">
+
+        Add Student
+
+    </a>
+
+    <a href="{% url 'viewstudents' %}"
+       class="admin-btn">
+
+        View Students
+
+    </a>
+
+    <a href="{% url 'updatestudent' %}"
+       class="admin-btn">
+
+        Update Student
+
+    </a>
+
+    <a href="{% url 'deletestudent' %}"
+       class="admin-btn">
+
+        Delete Students
+
+    </a>
+
+</div>
+
+{% endblock %}

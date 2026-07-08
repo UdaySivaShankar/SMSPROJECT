@@ -1,0 +1,81 @@
+{% extends 'studenthome.html' %}
+{% load static %}
+
+{% block 'body' %}
+
+{% if msg %}
+<div class="message">
+    {{msg}}
+</div>
+{% endif %}
+
+<div class="admin-content">
+
+    <h2 class="center">
+        <u>Change Password</u>
+    </h2>
+
+    <form method="post"
+          action="{% url 'studentupdatepwd' %}">
+
+        {% csrf_token %}
+
+        <table class="center">
+
+            <tr>
+                <td>
+                    <label>
+                        Enter Old Password
+                    </label>
+                </td>
+
+                <td>
+                    <input type="password"
+                           name="opwd"
+                           required>
+                </td>
+            </tr>
+
+            <tr>
+                <td height="20"></td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label>
+                        Enter New Password
+                    </label>
+                </td>
+
+                <td>
+                    <input type="password"
+                           name="npwd"
+                           required>
+                </td>
+            </tr>
+
+            <tr>
+                <td height="20"></td>
+            </tr>
+
+            <tr class="center">
+
+                <td>
+                    <input type="submit"
+                           value="Update Password">
+                </td>
+
+                <td>
+                    <input type="reset"
+                           value="Clear">
+                </td>
+
+            </tr>
+
+        </table>
+
+    </form>
+
+</div>
+
+{% endblock %}

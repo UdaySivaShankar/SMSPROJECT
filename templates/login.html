@@ -1,0 +1,62 @@
+{% extends 'home.html' %}
+
+{% block body %}
+
+<div class="login-container">
+
+    <form method="POST"
+          class="login-box">
+
+        {% csrf_token %}
+
+        <h1>
+            LOGIN
+        </h1>
+
+        {% if error %}
+
+            <p class="error">
+                {{ error }}
+            </p>
+
+        {% endif %}
+
+        <input type="text"
+               name="username"
+               placeholder="Enter Username"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <select name="role" required>
+
+            <option value="">
+                Select Role
+            </option>
+
+            <option value="student">
+                Student
+            </option>
+
+            <option value="faculty">
+                Faculty
+            </option>
+
+            <option value="admin">
+                Admin
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

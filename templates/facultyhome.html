@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Faculty Home
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- HEADER -->
+
+    <div class="admin-header">
+
+        <h1>
+            🎓 STUDENT MANAGEMENT SYSTEM
+        </h1>
+
+    </div>
+
+    <!-- NAVBAR -->
+
+    <div class="admin-navbar">
+
+        <a href="{% url 'facultyhome' %}">
+            Home
+        </a>
+
+        <a href="{% url 'facultychangepwd' %}">
+            Change Password
+        </a>
+
+        <a href="{% url 'facultycourses' %}">
+            My Courses
+        </a>
+
+
+
+        <a href="{% url 'postattendance' %}">
+            Attendance
+        </a>
+      <a href="{% url 'postmarks' %}">
+            Post Marks
+        </a>
+
+        <a href="{% url 'home' %}">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="admin-content">
+
+        <h3 style="color:green">
+
+            Welcome {{request.session.fname}}
+
+        </h3>
+
+        {% block 'body' %}
+
+        <h2>
+            Welcome Faculty 🎓
+        </h2>
+
+        <p>
+            We are in faculty home page
+        </p>
+
+        {% endblock %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

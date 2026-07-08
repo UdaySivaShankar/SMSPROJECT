@@ -1,0 +1,35 @@
+
+{% extends 'facultyhome.html' %}
+{% load static %}
+{% block 'body' %}
+<form method="post">
+    {% csrf_token %}
+
+    <select name="course">
+        {% for c in courses %}
+        <option value="{{c.id}}">{{c.coursetitle}}</option>
+        {% endfor %}
+    </select>
+
+    <table border="1">
+        <tr>
+            <th>Student</th>
+            <th>Attendance</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{s.fullname}}</td>
+            <td>
+                <select name="{{s.id}}">
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <button type="submit">Submit Attendance</button>
+</form>
+{% endblock %}

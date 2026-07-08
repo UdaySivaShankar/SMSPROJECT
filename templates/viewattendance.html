@@ -1,0 +1,19 @@
+{% extends 'studenthome.html' %}
+{% load static %}
+{% block 'body' %}
+<table border="1">
+    <tr>
+        <th>Date</th>
+        <th>Course</th>
+        <th>Status</th>
+    </tr>
+
+    {% for a in attendance %}
+    <tr>
+        <td>{{a.date}}</td>
+        <td>{{a.course.coursetitle}}</td>
+        <td>{{a.status}}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

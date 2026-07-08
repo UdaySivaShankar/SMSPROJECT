@@ -1,0 +1,58 @@
+{% extends 'adminhome.html' %}
+{% load static %}
+
+{% block 'body' %}
+
+<div class="table-container">
+
+    <h2 class="table-title">
+        View All Faculty
+    </h2>
+
+    <h3 class="table-count">
+        Total Faculty : {{count}}
+    </h3>
+
+    <table class="styled-table">
+
+        <tr>
+
+            <th>Id</th>
+            <th>Faculty Id</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Qualification</th>
+            <th>Designation</th>
+            <th>Year</th>
+            <th>Semester</th>
+            <th>Email</th>
+            <th>Contact</th>
+
+        </tr>
+
+        {% for faculty in facultydata %}
+
+        <tr>
+
+            <td>{{faculty.id}}</td>
+            <td>{{faculty.facultid}}</td>
+            <td>{{faculty.fullname}}</td>
+            <td>{{faculty.gender}}</td>
+            <td>{{faculty.department}}</td>
+            <td>{{faculty.qualification}}</td>
+            <td>{{faculty.designation}}</td>
+            <td>{{faculty.year}}</td>
+            <td>{{faculty.semester}}</td>
+            <td>{{faculty.email}}</td>
+            <td>{{faculty.contact}}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

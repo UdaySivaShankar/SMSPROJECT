@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Admin Home
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- HEADER -->
+
+    <div class="admin-header">
+
+        <h1>
+            🔥 STUDENT MANAGEMENT SYSTEM
+        </h1>
+
+    </div>
+
+    <!-- NAVBAR -->
+
+    <div class="admin-navbar">
+
+        <a href="{% url 'adminhome' %}">
+            Home
+        </a>
+
+        <a href="{% url 'adminchangepwd' %}">
+            Change Password
+        </a>
+
+        <a href="{% url 'adminfaculty' %}">
+            Faculty
+        </a>
+
+        <a href="{% url 'admincourse' %}">
+            Courses
+        </a>
+
+        <a href="{% url 'facultycoursemapping' %}">
+            Faculty Mapping
+        </a>
+
+        <a href="{% url 'adminstudent' %}">
+            Student
+        </a>
+
+        <a href="{% url 'home' %}">
+            Logout
+        </a>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="admin-content">
+
+        {% block 'body' %}
+
+        <h2>
+            Welcome Admin 🔥
+        </h2>
+
+        <p>
+            We are in admin home page
+        </p>
+
+        {% endblock %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

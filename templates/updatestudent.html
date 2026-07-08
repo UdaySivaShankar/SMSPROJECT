@@ -1,0 +1,68 @@
+{% extends 'adminhome.html' %}
+{% load static %}
+
+{% block 'body' %}
+
+<div class="table-container">
+
+    <h2 class="table-title">
+        Update Students
+    </h2>
+
+    <h3 class="table-count">
+        Total Students : {{count}}
+    </h3>
+
+    <table class="styled-table">
+
+        <tr>
+
+            <th>Id</th>
+            <th>Student Id</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Program</th>
+            <th>Year</th>
+            <th>Semester</th>
+            <th>Email</th>
+            <th>Contact</th>
+            <th>Action</th>
+
+        </tr>
+
+        {% for student in studentdata %}
+
+        <tr>
+
+            <td>{{student.id}}</td>
+            <td>{{student.studentid}}</td>
+            <td>{{student.fullname}}</td>
+            <td>{{student.gender}}</td>
+            <td>{{student.department}}</td>
+            <td>{{student.program}}</td>
+            <td>{{student.year}}</td>
+            <td>{{student.semester}}</td>
+            <td>{{student.email}}</td>
+            <td>{{student.contact}}</td>
+
+            <td>
+
+                <a href="/studentupdation/{{student.id}}"
+                   class="update-btn">
+
+                    Update
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

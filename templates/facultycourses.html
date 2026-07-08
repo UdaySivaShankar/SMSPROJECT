@@ -1,0 +1,36 @@
+
+{% extends 'facultyhome.html' %}
+{% load static %}
+{% block 'body' %}
+<h3 class="center">View My Courses</h3><br>
+<h4>Total Courses={{count}}</h4>
+<table class="center" border="2">
+    <tr>
+        <td>Id</td>
+        <td>Department</td>
+        <td>Program</td>
+        <td>Academic year</td>
+        <td>Year</td>
+        <td>Semester</td>
+        <td>Course code</td>
+        <td>Course title</td>
+        <td>LTPS</td>
+        <td>Credits</td>
+    </tr>
+    {% for fmcourse in fmcourses %}
+    <tr>
+        <td>{{fmcourse.course1.id}}</td>
+        <td>{{fmcourse.course1.department}}</td>
+        <td>{{fmcourse.course1.program}}</td>
+        <td>{{fmcourse.course1.academicyear}}</td>
+        <td>{{fmcourse.course1.year}}</td>
+         <td>{{fmcourse.course1.semester}}</td>
+         <td>{{fmcourse.course1.coursecode}}</td>
+         <td>{{fmcourse.course1.coursetitle}}</td>
+         <td>{{fmcourse.course1.ltps}}</td>
+         <td>{{fmcourse.course1.credits}}</td>
+
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
