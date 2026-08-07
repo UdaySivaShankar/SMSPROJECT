@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from email.policy import default
 import os
 from pathlib import Path
+import dj_database_url
+
 
 from django.conf.global_settings import DATABASES, STATICFILES_DIRS, MEDIA_URL, MEDIA_ROOT
 
@@ -23,10 +25,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-s&esfta+o=^gh@)ecbkbsht@ck%+hb^sv45^78#6j%phk!e9qt'
+SECRET_KEY = os.environ.get("SECRET_KEY")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
     ".onrender.com",
@@ -81,16 +82,10 @@ WSGI_APPLICATION = 'smsproject.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-
-DATABASES={
-    'default':{
-        'ENGINE':'django.db.backends.postgresql',
-        'NAME':'smsprojectdb',#database name
-        'USER':'postgres',
-        'PASSWORD':'uday@1516',
-        'HOST':'localhost',
-        'PORT':'5432',
-    }
+DATABASES = {
+    "default": dj_database_url.config(
+        default=os.environ.get("DATABASE_URL")
+    )
 }
 
 # Password validation
